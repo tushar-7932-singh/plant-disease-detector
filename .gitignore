@@ -1,0 +1,5 @@
+echo "backend/train/PlantVillage/" > .gitignore
+echo "backend/venv/" >> .gitignore
+echo "backend/model/*.h5" >> .gitignore
+echo "__pycache__/" >> .gitignore
+echo "*.zip" >> .gitignore

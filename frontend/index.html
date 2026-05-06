@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlantScan — Leaf Disease Detection</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ── Header ─────────────────────────────────────── -->
+  <header>
+    <div class="logo">
+      <span class="logo-icon">🌿</span>
+      <span class="logo-text">PlantScan</span>
+    </div>
+    <nav>
+      <span class="nav-label">CNN · PlantVillage · 38 Classes</span>
+    </nav>
+  </header>
+
+  <!-- ── Hero ───────────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero-bg-grid"></div>
+    <h1 class="hero-title">Detect Plant<br /><em>Leaf Disease</em></h1>
+    <p class="hero-sub">
+      Upload a leaf photograph. Our CNN model — trained on 54,000+ images
+      across 14 species — identifies the disease in under 200 ms.
+    </p>
+  </section>
+
+  <!-- ── Upload Card ────────────────────────────────── -->
+  <main>
+    <div class="card upload-card" id="uploadCard">
+      <div class="drop-zone" id="dropZone">
+        <input type="file" id="fileInput" accept="image/jpeg,image/png" hidden />
+        <div class="drop-icon">🍃</div>
+        <p class="drop-primary">Drag &amp; drop a leaf image here</p>
+        <p class="drop-secondary">or</p>
+        <button class="btn-upload" id="browseBtn">Browse File</button>
+        <p class="drop-hint">Supports JPG &amp; PNG · Max 10 MB</p>
+      </div>
+
+      <!-- Preview (hidden until image selected) -->
+      <div class="preview-area" id="previewArea" style="display:none">
+        <img id="previewImg" src="" alt="Leaf preview" />
+        <div class="preview-actions">
+          <button class="btn-primary" id="analyseBtn">Analyse Leaf</button>
+          <button class="btn-ghost" id="resetBtn">Change Image</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Loader ───────────────────────────────────── -->
+    <div class="loader-container" id="loader" style="display:none">
+      <div class="spinner"></div>
+      <p class="loader-text">Analysing leaf with CNN…</p>
+    </div>
+
+    <!-- ── Results ──────────────────────────────────── -->
+    <div class="results-grid" id="results" style="display:none">
+
+      <!-- Diagnosis card -->
+      <div class="card result-card">
+        <div class="result-header">
+          <span class="badge" id="badgeText">Disease</span>
+          <span class="result-confidence" id="confidenceText">—</span>
+        </div>
+        <h2 class="result-disease" id="diseaseText">—</h2>
+
+        <div class="prob-list" id="probList">
+          <!-- Filled by JS -->
+        </div>
+      </div>
+
+      <!-- Grad-CAM card -->
+      <div class="card gradcam-card">
+        <h3 class="gradcam-title">Grad-CAM Heatmap</h3>
+        <p class="gradcam-sub">Highlighted regions influenced the model's decision</p>
+        <div class="gradcam-images">
+          <div class="gradcam-img-wrap">
+            <span class="img-label">Original</span>
+            <img id="originalImg" src="" alt="Original leaf" />
+          </div>
+          <div class="gradcam-img-wrap">
+            <span class="img-label">Heatmap Overlay</span>
+            <img id="gradcamImg" src="" alt="Grad-CAM" />
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ── Error banner ─────────────────────────────── -->
+    <div class="error-banner" id="errorBanner" style="display:none">
+      <span class="error-icon">⚠️</span>
+      <span id="errorText">Something went wrong.</span>
+    </div>
+  </main>
+
+  <!-- ── Footer ────────────────────────────────────── -->
+  <footer>
+    <p>Built for IILM University B.Tech Final Year Project · 2025–26</p>
+    <p>CNN trained on PlantVillage Dataset · 96.4% accuracy</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

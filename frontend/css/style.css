@@ -1,0 +1,476 @@
+/* ═══════════════════════════════════════════════════════════════
+   PlantScan — style.css
+   Aesthetic: Organic / botanical · dark moss green + warm cream
+   Fonts: DM Serif Display (headings) · Outfit (body) · DM Mono (data)
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Variables ──────────────────────────────────────────────── */
+:root {
+  --bg:          #0e1209;
+  --surface:     #161d0f;
+  --surface2:    #1e2914;
+  --border:      #2e3d1f;
+  --green:       #7eb852;
+  --green-light: #a8d97a;
+  --cream:       #f0e8cc;
+  --cream-dim:   #c4b99a;
+  --red:         #e05252;
+  --yellow:      #d4a93a;
+  --text:        #eae3cc;
+  --text-dim:    #8a9178;
+
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 4px 32px rgba(0,0,0,0.5);
+}
+
+/* ── Reset ──────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 400;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-x: hidden;
+}
+
+/* ── Header ─────────────────────────────────────────────────── */
+header {
+  width: 100%;
+  max-width: 1100px;
+  padding: 24px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-icon { font-size: 1.6rem; }
+
+.logo-text {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.5rem;
+  color: var(--green-light);
+  letter-spacing: -0.02em;
+}
+
+.nav-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid var(--border);
+  padding: 5px 12px;
+  border-radius: 100px;
+}
+
+/* ── Hero ───────────────────────────────────────────────────── */
+.hero {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  padding: 64px 32px 48px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero-bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.3;
+  mask-image: radial-gradient(ellipse 70% 80% at center, black, transparent);
+}
+
+.hero-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  line-height: 1.08;
+  color: var(--cream);
+  position: relative;
+  z-index: 1;
+  margin-bottom: 20px;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--green-light);
+  display: block;
+}
+
+.hero-sub {
+  font-size: 1.05rem;
+  color: var(--text-dim);
+  max-width: 520px;
+  margin: 0 auto;
+  line-height: 1.7;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Main layout ─────────────────────────────────────────────── */
+main {
+  width: 100%;
+  max-width: 1100px;
+  padding: 0 32px 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+/* ── Card base ──────────────────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: border-color 0.3s;
+}
+
+.card:hover { border-color: #3d5429; }
+
+/* ── Upload card ─────────────────────────────────────────────── */
+.upload-card {
+  width: 100%;
+  max-width: 620px;
+}
+
+.drop-zone {
+  padding: 52px 40px;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.25s;
+}
+
+.drop-zone.drag-over {
+  background: rgba(126,184,82,0.07);
+}
+
+.drop-icon {
+  font-size: 3.5rem;
+  margin-bottom: 16px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+.drop-primary {
+  font-size: 1.1rem;
+  color: var(--cream);
+  margin-bottom: 6px;
+}
+
+.drop-secondary {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+}
+
+.btn-upload {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--green-light);
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 10px 28px;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.btn-upload:hover {
+  background: var(--border);
+  border-color: var(--green);
+}
+
+.drop-hint {
+  margin-top: 14px;
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  font-family: 'DM Mono', monospace;
+}
+
+/* ── Preview area ────────────────────────────────────────────── */
+.preview-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 32px;
+}
+
+.preview-area img {
+  width: 100%;
+  max-height: 340px;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+
+.preview-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.btn-primary {
+  background: var(--green);
+  color: #0a1205;
+  border: none;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 12px 32px;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.btn-primary:hover { background: var(--green-light); transform: translateY(-1px); }
+.btn-primary:active { transform: translateY(0); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-dim);
+  border: 1px solid var(--border);
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.95rem;
+  padding: 12px 24px;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.btn-ghost:hover { border-color: var(--text-dim); color: var(--text); }
+
+/* ── Loader ──────────────────────────────────────────────────── */
+.loader-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 40px;
+}
+
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 3px solid var(--border);
+  border-top-color: var(--green);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.loader-text {
+  color: var(--text-dim);
+  font-family: 'DM Mono', monospace;
+  font-size: 0.88rem;
+}
+
+/* ── Results grid ────────────────────────────────────────────── */
+.results-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+@media (max-width: 720px) {
+  .results-grid { grid-template-columns: 1fr; }
+}
+
+/* ── Result card ─────────────────────────────────────────────── */
+.result-card {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.badge {
+  background: rgba(126,184,82,0.15);
+  color: var(--green-light);
+  border: 1px solid rgba(126,184,82,0.3);
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 4px 12px;
+  border-radius: 100px;
+}
+
+.badge.healthy {
+  background: rgba(100,200,100,0.12);
+  color: #88e087;
+  border-color: rgba(100,200,100,0.25);
+}
+
+.badge.disease {
+  background: rgba(220,80,80,0.12);
+  color: #f08080;
+  border-color: rgba(220,80,80,0.25);
+}
+
+.result-confidence {
+  font-family: 'DM Mono', monospace;
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: var(--green-light);
+}
+
+.result-disease {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.6rem;
+  color: var(--cream);
+  line-height: 1.2;
+}
+
+/* Probability bars */
+.prob-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.prob-item { display: flex; flex-direction: column; gap: 4px; }
+
+.prob-label-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  font-family: 'DM Mono', monospace;
+}
+
+.prob-bar-bg {
+  height: 6px;
+  background: var(--surface2);
+  border-radius: 100px;
+  overflow: hidden;
+}
+
+.prob-bar-fill {
+  height: 100%;
+  border-radius: 100px;
+  background: linear-gradient(90deg, var(--green), var(--green-light));
+  transition: width 0.6s ease;
+}
+
+/* ── Grad-CAM card ───────────────────────────────────────────── */
+.gradcam-card {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gradcam-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.25rem;
+  color: var(--cream);
+}
+
+.gradcam-sub {
+  font-size: 0.83rem;
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+
+.gradcam-images {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.gradcam-img-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.img-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.gradcam-img-wrap img {
+  width: 100%;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  object-fit: cover;
+  aspect-ratio: 1;
+}
+
+/* ── Error banner ─────────────────────────────────────────────── */
+.error-banner {
+  width: 100%;
+  max-width: 620px;
+  background: rgba(220,80,80,0.1);
+  border: 1px solid rgba(220,80,80,0.3);
+  color: #f08080;
+  border-radius: var(--radius-sm);
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+
+.error-icon { font-size: 1.2rem; }
+
+/* ── Footer ──────────────────────────────────────────────────── */
+footer {
+  width: 100%;
+  border-top: 1px solid var(--border);
+  padding: 24px 32px;
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 0.8rem;
+  line-height: 1.8;
+}
+
+/* ── Animations on result reveal ─────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.results-grid.visible .card {
+  animation: fadeUp 0.5s ease forwards;
+}
+
+.results-grid.visible .result-card { animation-delay: 0.05s; }
+.results-grid.visible .gradcam-card { animation-delay: 0.15s; }
